@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>about me</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- Ikon (opsional) -->
+    <style>
+        /* Reset dasar */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8e44ad 0%, #6c5ce7 50%, #a29bfe 100%);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            animation: fadeInBody 1s ease-in-out;
+        }
+        
+        /* Animasi global */
+        @keyframes fadeInBody { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes typing { from { width: 0; } to { width: 100%; } }
+        @keyframes blink { 50% { border-color: transparent; } }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 100px 20px;
+            background: rgba(142, 68, 173, 0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out;
+        }
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #ffd700;
+            box-shadow: 0 10px 30px rgba(142, 68, 173, 0.5);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        .profile-img:hover { transform: scale(1.1) rotate(5deg); }
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            overflow: hidden;
+            border-right: 3px solid #fff;
+            white-space: nowrap;
+            animation: typing 3s steps(30, end), blink 0.75s step-end infinite;
+        }
+        header p { font-size: 1.2rem; opacity: 0.9; animation: fadeInUp 2s ease-out 1s both; }
+        
+        /* Kontainer */
+        .container { max-width: 1200px; margin: 0 auto; padding: 50px 20px; }
+        
+        /* Section */
+        .section {
+            margin-bottom: 50px;
+            padding: 40px;
+            background: rgba(142, 68, 173, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 35px rgba(142, 68, 173, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+        }
+        .section.visible { opacity: 1; transform: translateY(0); }
+        .section:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(142, 68, 173, 0.5); }
+        .section .icon { font-size: 3rem; color: #ffd700; flex-shrink: 0; transition: transform 0.3s; }
+        .section:hover .icon { transform: rotate(360deg); }
+        .section .content { flex: 1; }
+        .section h2 { font-size: 2rem; margin-bottom: 20px; }
+        .section ul { list-style: none; }
+        .section ul li { margin-bottom: 10px; padding-left: 20px; position: relative; }
+        .section ul li::before { content: "•"; color: #ffd700; position: absolute; left: 0; }
+        
+        /* Timeline */
+        .timeline { padding-left: 50px; position: relative; }
+        .timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 4px; background: #ffd700; }
+        .timeline-item { margin-bottom: 30px; position: relative; }
+        .timeline-item::before { content: ''; position: absolute; left: -30px; top: 10px; width: 20px; height: 20px; background: #ffd700; border-radius: 50%; }
+        
+        /* Galeri Slider */
+        .gallery { position: relative; overflow: hidden; border-radius: 15px; box-shadow: 0 10px 30px rgba(142, 68, 173, 0.3); }
+        .gallery-slider { display: flex; width: 300%; transition: transform 0.5s ease; }
+        .gallery img { 
+            width: 33.33%; 
+            aspect-ratio: 16 / 9; 
+            object-fit: cover; 
+            transition: transform 0.3s; 
+        }
+        .gallery img:hover { transform: scale(1.05); }
+        .gallery-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(142, 68, 173, 0.7); border: none; color: #fff; font-size: 2rem; padding: 10px; cursor: pointer; border-radius: 50%;
+            transition: background 0.3s;
+        }
+        .gallery-btn:hover { background: rgba(142, 68, 173, 0.9); }
+        .prev { left: 10px; }
+        .next { right: 10px; }
+        
+        /* Footer */
+        footer { text-align: center; padding: 20px; background: rgba(142, 68, 173, 0.5); animation: fadeInUp 1s ease-out; }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .section { flex-direction: column; text-align: center; }
+            .profile-img { width: 120px; height: 120px; }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="IMG 2/WhatsApp Image 2025-11-05 at 14.23.02.jpeg" alt="Foto Profil syakib" class="profile-img">
+        <h1>Hi semua nama ku Syakib Robbani</h1>
+        <p>Selamat datang di halaman ku yaa semoga suka XD!!</p>
+    </header>
+    
+    <div class="container">
+        <section class="section" id="about">
+            <i class="fas fa-user icon"></i>
+            <div class="content">
+                <h2>Bout Mehhh</h2>
+                <p>biasa dipanggil akib aku tu salah satu mahasiswa dari Universitas Maritim Raja Ali Haji (Umrah) lohh tepat nya di jurusan Ilmu Hubungan Internasional (emang agak lain si mahasiswa HI bisa ngoding) jadi aku punya basic lah dalam ngoding dikarenakan dulu pernah bersekolah di SMK tepatnya jurusan Teknik komputer jaringan, jadi nya lumayan lah ada basic nyaa XD</p>
+            </div>
+        </section>
+        
+        <section class="section" id="hobbies">
+            <i class="fas fa-heart icon"></i>
+            <div class="content">
+                <h2>bout Hobby</h2>
+                <ul>
+                    <li>membaca buku (apapun itu tpi lebih kearah filosofi si)</li>
+                    <li>Bermain video game (udh jelas la yaa para lelaki pun suka)</li>
+                    <li>Menonton film dan serial (untuk genre sebenarnya apapun si cuma kalau spesifik lebih ke horror, gore, ama documenter)</li>
+                    <li>berpetualang layaknya bolang</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="section" id="skills">
+            <i class="fas fa-tools icon"></i>
+            <div class="content">
+                <h2>Skills</h2>
+                <ul>
+                    <li>Pemrograman: HTML, CSS, JavaScript, Python (basic)</li>
+                    <li>Editing: CAPCUT (basic juga)</li>
+                    <li>Bahasa: English (bcs i love english)</li>
+                    <li>Lainnya: (gatau si apalagi soalnya lumayan banyak) </li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="section" id="timeline">
+            <i class="fas fa-history icon"></i>
+            <div class="content">
+                <h2>Timeline</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>2024 - Sekarang: mahasiswa Hubungan Internasional, freelance (basic), IT SP</h3>
+                        <p>sekarang si ya gitu gitu aja.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>2021 - 2024: [salah satu murid jurusan TKJ tepatnya di SMK negeri 4 tanjungpinang ]</h3>
+                        <p></p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>2018 - 2021: [salah satu murid SMPIT As_Sakinah Boarding School]</h3>
+                        <p></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" id="gallery">
+            <i class="fas fa-images icon"></i>
+            <div class="content">
+                <h2>Galeri</h2>
+                <p>Beberapa Moment salah satu Hobby ku:</p>
+                <div class="gallery">
+                    <div class="gallery-slider" id="gallerySlider">
+                        <img src="IMG 2/WhatsApp Image 2025-11-05 at 14.07.33.jpeg" alt="Gambar 1">
+                        <img src="IMG 2/WhatsApp Image 2025-11-05 at 14.07.34.jpeg" alt="Gambar 2">
+                        <img src="IMG 2/WhatsApp Image 2025-11-05 at 14.13.46.jpeg" alt="Gambar 3">
+                    </div>
+                    <button class="gallery-btn prev" onclick="prevSlide()">&#10094;</button>
+                    <button class="gallery-btn next" onclick="nextSlide()">&#10095;</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" id="contact">
+            <i class="fas fa-envelope icon"></i>
+            <div class="content">
+                <h2>Contact</h2>
+                <p>kalau udah oke bisa kali hehe mana tau cocok XD:</p>
+                <ul>
+                    <li>Instagram: [@syakib_robbani]</li>
+                    <li>Whatsapp: [+6285355775677]</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 [Syakib Robbani]. Dibuat dengan kegabutan menggunakan HTML, CSS & JS.</p>
+    </footer>
+    
+    <script>
+        // Animasi fade-in saat scroll
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        });
+        sections.forEach(section => observer.observe(section));
+        
+        // Galeri slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('#gallerySlider img');
+        const totalSlides = slides.length;
+        
+        function showSlide(index) {
+            const slider = document.getElementById('gallerySlider');
+            slider.style.transform = `translateX(-${index * (100 / totalSlides)}%)`;
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+        
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+        
+        // Auto-slide
+        setInterval(nextSlide, 5000);
+    </script>
+</body>
+</html>
